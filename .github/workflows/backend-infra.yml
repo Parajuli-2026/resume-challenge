@@ -1,0 +1,78 @@
+name: Test & Deploy Backend + Infrastructure
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "terraform/**"
+      - ".github/workflows/backend-infra.yml"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies and run pytest
+        working-directory: backend
+        run: |
+          pip install pytest boto3
+          pytest
+
+  deploy-infra:
+    needs: test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    env:
+      AWS_REGION: us-east-1
+      TF_VAR_domain_name: ${{ secrets.TF_VAR_DOMAIN_NAME }}
+      TF_VAR_bucket_name: ${{ secrets.TF_VAR_BUCKET_NAME }}
+      TF_VAR_github_repo: ${{ github.repository }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.0
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve tfplan
+
+      - name: Verify Visitor Counter API
+        run: |
+          API_URL=$(terraform output -raw api_endpoint)
+          RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$API_URL")
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | sed '$d')
+
+          echo "Response body: $BODY"
+          if [ "$HTTP_CODE" -ne 200 ]; then
+            echo "API check failed with status $HTTP_CODE"
+            exit 1
+          fi
