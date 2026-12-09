@@ -1,0 +1,363 @@
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #dfe3e9;
+    font-family: 'Roboto', sans-serif;
+    color: #293447;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+}
+
+.cv {
+    width: 850px;
+    min-height: 1100px;
+    background: #f8f9fb;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   DECORATIVE SHAPES
+========================= 
+
+.top-shape {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 330px;
+    height: 65px;
+    background: #1c2d50;
+    clip-path: polygon(0 0,100% 0,100% 70%,75% 70%,60% 100%,25% 100%);
+    z-index: 2;
+}
+
+.bottom-shape {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: #1c2d50;
+    clip-path: polygon(0 30%,35% 100%,100% 100%,100% 0,75% 0,65% 45%,40% 65%);
+}
+*/
+.cv::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    top: 40px;
+    right: -100px;
+    border: 1px solid #d2d6dc;
+    transform: rotate(45deg);
+}
+
+.cv::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    bottom: -300px;
+    right: -150px;
+    border: 1px solid #d4d8df;
+    border-radius: 50%;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.content {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    padding: 40px 35px 100px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   LEFT COLUMN
+========================= */
+
+.left {
+    padding: 0 25px 0 5px;
+}
+
+/* Profile Photo */
+
+.profile-photo {
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    border: 14px solid #1c2d50;
+    overflow: hidden;
+    margin: 0 auto 35px;
+    background: #e1e5eb;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Sections */
+
+.section {
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    color: #1c2d50;
+    margin-bottom: 15px;
+}
+
+.left .section {
+    border-bottom: 2px solid #a9adb3;
+    padding-bottom: 18px;
+}
+
+.left .section:last-child {
+    border-bottom: none;
+}
+
+/* Contact */
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.icon {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+    border-radius: 50%;
+    background: #1c2d50;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+/* Education */
+
+.education-item {
+    margin-bottom: 18px;
+}
+
+.education-item h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.education-item p {
+    font-size: 14px;
+    margin-bottom: 4px;
+    line-height: 1.5;
+}
+
+/* Expertise & Languages */
+
+.skills p,
+.languages p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+/* =========================
+   counter box
+========================= */
+
+
+/* =========================
+   RIGHT COLUMN
+========================= */
+
+.right {
+    border-left: 2px solid #9299a3;
+    padding-left: 25px;
+}
+
+/* Name */
+
+.name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: #1c2d50;
+    line-height: 1.1;
+    margin-top: 70px;
+}
+
+.job-title {
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+    color: #39465a;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #9ba0a7;
+}
+
+/* Profile */
+
+/* Profile */
+
+.cert-section {
+    display: grid;
+    grid-template-columns: 1fr auto; /* Text takes left space, badge takes its own width */
+    column-gap: 18px;                /* Space between text and badge */
+    align-items: start;
+}
+
+.cert-section .section-title {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.cert-section .profile-text {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 14px;
+    line-height: 1.55;
+    text-align: justify;
+}
+
+.cert-section .aws-badge {
+    grid-column: 2;
+    grid-row: 1 / span 2; /* Spans vertically beside both the title and paragraph */
+    align-self: center;   /* Vertically centers the badge; change to 'start' to align with top of heading */
+}
+
+.cert-section .aws-badge img {
+    width: 100px;         /* Keeps the badge well-proportioned inside your 460px right column */
+    height: auto;
+    display: block;
+}
+
+.right .section {
+    margin-top: 25px;
+}
+
+
+/* Work Experience */
+
+.experience-item {
+    margin-bottom: 22px;
+}
+
+.experience-item h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.experience-item .role {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.experience-item .date {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.experience-item ul {
+    padding-left: 20px;
+}
+
+.experience-item li {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 5px;
+}
+
+/* References */
+
+.reference h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.reference p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .cv {
+        width: 100%;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        padding: 25px 20px 100px;
+    }
+
+    .left {
+        padding: 0;
+    }
+
+    .profile-photo {
+        width: 220px;
+        height: 220px;
+    }
+
+    .right {
+        border-left: none;
+        border-top: 2px solid #9299a3;
+        padding: 25px 0 0;
+    }
+
+    .name {
+        margin-top: 10px;
+        font-size: 30px;
+    }
+
+    .top-shape {
+        width: 180px;
+    }
+}
+
+/* =========================
+   PRINT / PDF
+========================= */
+
+@media print {
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .cv {
+        width: 100%;
+        box-shadow: none;
+    }
+}
