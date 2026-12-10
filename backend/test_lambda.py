@@ -1,6 +1,15 @@
 import json
 from decimal import Decimal
 from unittest.mock import patch
+
+import os
+
+# Must come BEFORE importing lambda_function
+os.environ.setdefault("AWS_DEFAULT_REGION", "us-east-1")
+os.environ.setdefault("AWS_ACCESS_KEY_ID", "testing")
+os.environ.setdefault("AWS_SECRET_ACCESS_KEY", "testing")
+os.environ.setdefault("TABLE_NAME", "visitor-count-table")
+
 import lambda_function
 
 
