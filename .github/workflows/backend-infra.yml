@@ -25,6 +25,10 @@ jobs:
 
       - name: Install dependencies and run pytest
         working-directory: backend
+        env:
+          AWS_DEFAULT_REGION: us-east-1
+          AWS_ACCESS_KEY_ID: testing
+          AWS_SECRET_ACCESS_KEY: testing
         run: |
           pip install pytest boto3
           pytest
@@ -39,7 +43,7 @@ jobs:
       AWS_REGION: us-east-1
       TF_VAR_domain_name: ${{ secrets.TF_VAR_DOMAIN_NAME }}
       TF_VAR_bucket_name: ${{ secrets.TF_VAR_BUCKET_NAME }}
-      TF_VAR_github_repo: ${{ github.repository }}
+      TF_VAR_github_repo: Parajuli-2026@304813690/resume-challenge@1486784299
 
     steps:
       - uses: actions/checkout@v4
